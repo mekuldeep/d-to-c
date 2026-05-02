@@ -1,4 +1,4 @@
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, Eye } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useWishlistStore, useCartStore } from "@/lib/store";
@@ -12,160 +12,131 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const { addItem: addToWishlist, isInWishlist, removeItem: removeFromWishlist } = useWishlistStore();
   const { addItem: addToCart } = useCartStore();
   const inWishlist = isInWishlist(product.id);
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     if (inWishlist) {
       removeFromWishlist(product.id);
     } else {
-      addToWishlist({
-        productId: product.id,
-        name: product.name,
-        price: product.price,
-        image: product.images[0],
-        brand: product.brand,
-      });
+      addToWishlist({ productId: product.id, name: product.name, price: product.price, image: product.images[0], brand: product.brand });
     }
   };
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    addToCart({
-      productId: product.id,
-      name: product.name,
-      price: product.price,
-      quantity: 1,
-      image: product.images[0],
-    });
+    e.stopPropagation();
+    addToCart({ productId: product.id, name: product.name, price: product.price, quantity: 1, image: product.images[0] });
   };
 
+  const discountPct = product.discount > 0 ? product.discount : 0;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="group relative"
-    >
+    <a href={`/products/${product.slug}`} className="block group">
       <div
-        className="bg-secondary rounded-lg overflow-hidden border border-border hover:border-accent-primary transition-all duration-300 hover:shadow-lg hover:shadow-accent-primary/20"
+        className="bg-white rounded-xl overflow-hidden border border-[#EFEFEF] hover:border-[#D0D0D0] hover:shadow-lg transition-all duration-300"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Image Container */}
-        <div className="relative w-full aspect-[3/4] overflow-hidden bg-tertiary">
+        {/* Image */}
+        <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#F8F8F8]">
           <img
-            src={product.images[0]}
+            src={imgError ? `https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80` : product.images[0]}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
           />
 
-          {/* Discount Badge */}
-          {product.discount > 0 && (
-            <div className="absolute top-3 left-3 bg-vibrant-coral text-white px-2 py-1 rounded-full text-xs font-mono font-bold">
-              -{product.discount}%
-            </div>
-          )}
-
-          {/* New Badge */}
-          {product.isNew && (
-            <div className="absolute top-3 right-12 bg-vibrant-teal text-background px-2 py-1 rounded-full text-xs font-bold">
-              NEW
-            </div>
-          )}
-
-          {/* Quick View Overlay */}
-          {isHovered && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center"
-            >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => onQuickView?.(product)}
-                className="bg-accent-primary text-background px-6 py-2 rounded-lg font-semibold hover:bg-accent-secondary transition-colors"
-              >
-                Quick View
-              </motion.button>
-            </motion.div>
-          )}
-
-          {/* Wishlist Button */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleWishlistToggle}
-            className="absolute top-3 right-3 bg-secondary/80 backdrop-blur-sm border border-border rounded-full p-2 hover:bg-accent-primary hover:text-background transition-colors duration-200 z-10"
-          >
-            <Heart
-              size={18}
-              className={inWishlist ? "fill-current" : ""}
-            />
-          </motion.button>
-        </div>
-
-        {/* Content */}
-        <div className="p-4">
-          {/* Brand */}
-          <p className="text-accent-muted text-xs font-mono uppercase tracking-wider mb-1">
-            {product.brand}
-          </p>
-
-          {/* Product Name */}
-          <h3 className="text-primary font-display text-base font-semibold mb-2 line-clamp-2">
-            {product.name}
-          </h3>
-
-          {/* Rating */}
-          <div className="flex items-center gap-1 mb-3">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <span
-                  key={i}
-                  className={`text-xs ${
-                    i < Math.floor(product.rating)
-                      ? "text-accent-primary"
-                      : "text-text-tertiary"
-                  }`}
-                >
-                  ★
-                </span>
-              ))}
-            </div>
-            <span className="text-text-tertiary text-xs ml-1">
-              ({product.reviewCount})
-            </span>
-          </div>
-
-          {/* Price */}
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-primary font-mono font-bold text-lg">
-              {formatPrice(product.price)}
-            </span>
-            {product.originalPrice > product.price && (
-              <span className="text-text-tertiary font-mono text-sm line-through">
-                {formatPrice(product.originalPrice)}
+          {/* Badges */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+            {discountPct > 0 && (
+              <span className="bg-[#B5451B] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                -{discountPct}%
+              </span>
+            )}
+            {product.isNew && (
+              <span className="bg-[#2D7D7A] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                NEW
+              </span>
+            )}
+            {product.isBestseller && !product.isNew && (
+              <span className="bg-[#C4922A] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                BESTSELLER
               </span>
             )}
           </div>
 
-          {/* Add to Cart Button */}
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={handleAddToCart}
-            className="w-full bg-accent-primary text-background py-2.5 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-accent-secondary transition-colors duration-200"
+          {/* Wishlist button */}
+          <button
+            onClick={handleWishlistToggle}
+            className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-sm flex items-center justify-center hover:scale-110 transition-all duration-200 z-10"
           >
-            <ShoppingCart size={16} />
-            Add to Cart
-          </motion.button>
+            <Heart
+              size={15}
+              className={inWishlist ? "fill-[#B5451B] text-[#B5451B]" : "text-[#999] hover:text-[#B5451B]"}
+            />
+          </button>
+
+          {/* Hover overlay */}
+          {isHovered && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="absolute inset-x-0 bottom-0 p-3 flex gap-2"
+            >
+              <motion.button
+                initial={{ y: 12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.05 }}
+                onClick={handleAddToCart}
+                className="flex-1 bg-[#1A1A1A] text-white py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-[#B5451B] transition-colors"
+              >
+                <ShoppingCart size={14} />
+                Add to Cart
+              </motion.button>
+              {onQuickView && (
+                <motion.button
+                  initial={{ y: 12, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.1 }}
+                  onClick={(e) => { e.preventDefault(); onQuickView(product); }}
+                  className="w-10 bg-white border border-[#E8E8E8] rounded-lg flex items-center justify-center hover:border-[#B5451B] hover:text-[#B5451B] transition-colors"
+                >
+                  <Eye size={15} />
+                </motion.button>
+              )}
+            </motion.div>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-3.5">
+          <p className="text-[#B5451B] text-[11px] font-semibold uppercase tracking-wider mb-1">{product.brand}</p>
+          <h3 className="text-[#1A1A1A] text-sm font-medium mb-2 line-clamp-2 leading-snug">{product.name}</h3>
+
+          {/* Rating */}
+          <div className="flex items-center gap-1 mb-2.5">
+            <div className="flex gap-0.5">
+              {[...Array(5)].map((_, i) => (
+                <span key={i} className={`text-[11px] ${i < Math.floor(product.rating) ? "text-[#C4922A]" : "text-[#DDD]"}`}>★</span>
+              ))}
+            </div>
+            <span className="text-[#999] text-[11px]">({product.reviewCount})</span>
+          </div>
+
+          {/* Price */}
+          <div className="flex items-baseline gap-2">
+            <span className="text-[#1A1A1A] font-bold text-base">{formatPrice(product.price)}</span>
+            {product.originalPrice > product.price && (
+              <span className="text-[#AAA] text-sm line-through">{formatPrice(product.originalPrice)}</span>
+            )}
+          </div>
         </div>
       </div>
-    </motion.div>
+    </a>
   );
 }

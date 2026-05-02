@@ -19,6 +19,18 @@ const Orders = lazy(() => import("./pages/Orders"));
 const Login = lazy(() => import("./pages/Auth/Login"));
 const Signup = lazy(() => import("./pages/Auth/Signup"));
 const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
+const Category = lazy(() => import("./pages/Category"));
+
+function PageLoader() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-8 h-8 border-2 border-[#B5451B] border-t-transparent rounded-full animate-spin" />
+        <p className="text-[#555] text-sm">Loading...</p>
+      </div>
+    </div>
+  );
+}
 
 function Router() {
   return (
@@ -34,6 +46,7 @@ function Router() {
       <Route path="/auth/login" component={Login} />
       <Route path="/auth/signup" component={Signup} />
       <Route path="/order-success" component={OrderSuccess} />
+      <Route path="/category/:slug" component={Category} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -44,13 +57,13 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <div className="min-h-screen flex flex-col bg-background">
             <Header />
             <main className="flex-1">
-              <Suspense fallback={<div className="h-screen bg-background" />}>
+              <Suspense fallback={<PageLoader />}>
                 <Router />
               </Suspense>
             </main>

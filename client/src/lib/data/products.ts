@@ -43,9 +43,9 @@ export const products: Product[] = [
     isBestseller: true,
     tags: ["ethnic", "silk", "festive", "women"],
     images: [
-      "/images/products/noir-kurta-1.jpg",
-      "/images/products/noir-kurta-2.jpg",
-      "/images/products/noir-kurta-3.jpg",
+      "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
     ],
     variants: {
       sizes: ["XS", "S", "M", "L", "XL", "XXL"],
@@ -82,7 +82,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["leather", "tote", "premium", "accessories"],
-    images: ["/images/products/tote-1.jpg", "/images/products/tote-2.jpg"],
+    images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80", "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80"],
     variants: {
       colors: [
         { name: "Obsidian Black", hex: "#0D0D0D" },
@@ -117,7 +117,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["perfume", "fragrance", "beauty", "gift"],
-    images: ["/images/products/perfume-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=80"],
     variants: {
       sizes: ["30ml", "50ml", "100ml"],
     },
@@ -148,7 +148,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["blazer", "wool", "formal", "men"],
-    images: ["/images/products/blazer-1.jpg", "/images/products/blazer-2.jpg"],
+    images: ["https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80", "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80"],
     variants: {
       sizes: ["36", "38", "40", "42", "44", "46"],
       colors: [
@@ -184,7 +184,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["serum", "skincare", "luxury", "beauty"],
-    images: ["/images/products/serum-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80"],
     variants: {
       sizes: ["30ml", "50ml"],
     },
@@ -215,7 +215,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["saree", "silk", "ethnic", "women"],
-    images: ["/images/products/saree-1.jpg", "/images/products/saree-2.jpg"],
+    images: ["https://images.unsplash.com/photo-1610189444498-22d98eb96c82?w=600&q=80", "https://images.unsplash.com/photo-1595341595379-cf1cd0ed7ad1?w=600&q=80"],
     variants: {
       colors: [
         { name: "Emerald Green", hex: "#50C878" },
@@ -250,7 +250,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["watch", "minimalist", "gold", "accessories"],
-    images: ["/images/products/watch-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"],
     variants: {
       colors: [
         { name: "Gold", hex: "#FFD700" },
@@ -285,7 +285,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["cashmere", "sweater", "knitwear", "women"],
-    images: ["/images/products/sweater-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?w=600&q=80"],
     variants: {
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
@@ -321,7 +321,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["shoes", "oxford", "formal", "men"],
-    images: ["/images/products/shoes-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&q=80"],
     variants: {
       sizes: ["6", "7", "8", "9", "10", "11", "12", "13"],
       colors: [
@@ -357,7 +357,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["mask", "skincare", "clay", "beauty"],
-    images: ["/images/products/mask-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"],
     variants: {
       sizes: ["50ml", "100ml"],
     },
@@ -389,7 +389,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["furniture", "marble", "home", "living"],
-    images: ["/images/products/table-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80"],
     variants: {
       colors: [
         { name: "White Marble", hex: "#F5F5F5" },
@@ -423,7 +423,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["pillowcase", "silk", "bedding", "home"],
-    images: ["/images/products/pillowcase-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80"],
     variants: {
       colors: [
         { name: "Ivory", hex: "#FFFFF0" },
@@ -458,7 +458,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["candle", "scented", "home", "decor"],
-    images: ["/images/products/candle-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=600&q=80"],
     variants: {
       sizes: ["200g", "400g"],
     },
@@ -489,7 +489,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["blanket", "throw", "home", "comfort"],
-    images: ["/images/products/blanket-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80"],
     variants: {
       colors: [
         { name: "Charcoal", hex: "#36454F" },
@@ -525,7 +525,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["yoga", "mat", "fitness", "wellness"],
-    images: ["/images/products/yoga-mat-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1601925228913-b1c429024c07?w=600&q=80"],
     variants: {
       colors: [
         { name: "Sage Green", hex: "#9DC183" },
@@ -560,7 +560,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["cushion", "meditation", "wellness"],
-    images: ["/images/products/cushion-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=600&q=80"],
     variants: {
       colors: [
         { name: "Charcoal", hex: "#36454F" },
@@ -594,7 +594,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["diffuser", "aromatherapy", "wellness"],
-    images: ["/images/products/diffuser-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1519589945616-5d09b8db1c0d?w=600&q=80"],
     variants: {
       colors: [
         { name: "White", hex: "#FFFFFF" },
@@ -628,7 +628,7 @@ export const products: Product[] = [
     isNew: true,
     isBestseller: false,
     tags: ["tea", "herbal", "wellness", "nutrition"],
-    images: ["/images/products/tea-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1564890369478-c89ca3d9cde5?w=600&q=80"],
     variants: {
       sizes: ["50g", "100g"],
     },
@@ -660,7 +660,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["shirt", "linen", "casual", "women"],
-    images: ["/images/products/shirt-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80"],
     variants: {
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
@@ -696,7 +696,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["earrings", "gold", "jewelry", "accessories"],
-    images: ["/images/products/earrings-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80"],
     variants: {
       sizes: ["Small", "Medium", "Large"],
       colors: [
@@ -731,7 +731,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["cologne", "fragrance", "men"],
-    images: ["/images/products/cologne-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80"],
     variants: {
       sizes: ["50ml", "100ml"],
     },
@@ -762,7 +762,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: true,
     tags: ["coat", "wool", "outerwear", "women"],
-    images: ["/images/products/coat-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80"],
     variants: {
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
@@ -798,7 +798,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["sunscreen", "skincare", "beauty", "protection"],
-    images: ["/images/products/sunscreen-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"],
     variants: {
       sizes: ["50ml", "100ml"],
     },
@@ -829,7 +829,7 @@ export const products: Product[] = [
     isNew: false,
     isBestseller: false,
     tags: ["belt", "leather", "accessories", "men"],
-    images: ["/images/products/belt-1.jpg"],
+    images: ["https://images.unsplash.com/photo-1603487742131-4160ec999306?w=600&q=80"],
     variants: {
       sizes: ["28", "30", "32", "34", "36", "38"],
       colors: [
